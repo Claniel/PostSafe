@@ -2,7 +2,7 @@
 
 _Last updated: 19 December 2026_
 
-This policy covers the PostSafe website (`claniel.github.io/postsafe`) and the PostSafe browser extension.
+This policy covers the PostSafe website (`claniel.github.io/PostSafe`) and the PostSafe browser extension.
 
 ## The short version
 
@@ -57,4 +57,4 @@ If this policy changes, the new version will be published in this file with a ne
 
 ## Contact
 
-Questions? Open an issue at <https://github.com/Claniel/postsafe/issues>.
+Questions? Open an issue at <https://github.com/Claniel/PostSafe/issues>.

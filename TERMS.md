@@ -39,4 +39,4 @@ These terms may be updated. The current version is always in this file, and ever
 
 ## 7. Contact
 
-Open an issue at <https://github.com/Claniel/postsafe/issues>.
+Open an issue at <https://github.com/Claniel/PostSafe/issues>.

@@ -7,7 +7,7 @@ You don't need to be a programmer to help. Here are ways to contribute, from eas
 | --- | --- |
 | ⭐ Star the repo | It helps more people find PostSafe |
 | 🗣️ Tell a friend | Share the link with someone who posts photos online |
-| 🐛 Report a problem | [Open an issue](https://github.com/Claniel/postsafe/issues/new/choose) |
+| 🐛 Report a problem | [Open an issue](https://github.com/Claniel/PostSafe/issues/new/choose) |
 | 🔍 Report a missed clue | Use the **“PostSafe missed something”** issue form (use only your own, non-private photos) |
 | 🌍 Translate | Help make PostSafe available in your language (see the roadmap issue) |
 | 🧩 Write a detector | Add a new check in ~30 lines, see [docs/DETECTORS.md](docs/DETECTORS.md) |
@@ -27,7 +27,7 @@ These are not negotiable, because they are the reason people can trust PostSafe:
 You need [Node.js](https://nodejs.org) 20 or newer.
 
 ```bash
-git clone https://github.com/Claniel/postsafe.git
+git clone https://github.com/Claniel/PostSafe.git
 cd postsafe
 npm run serve            # open http://localhost:8080
 ```

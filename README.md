@@ -9,16 +9,16 @@
 PostSafe finds hidden GPS data, street names, addresses, phone numbers, faces and QR codes in your photos, and blurs them in one tap.<br>
 **Everything runs on your device. Your photo is never uploaded.**
 
-[![Try it now](https://img.shields.io/badge/Try_it_now-free,_no_sign--up-6c5cff?style=for-the-badge)](https://claniel.github.io/postsafe/)
+[![Try it now](https://img.shields.io/badge/Try_it_now-free,_no_sign--up-6c5cff?style=for-the-badge)](https://claniel.github.io/PostSafe/)
 [![Browser extension](https://img.shields.io/badge/Browser_extension-Chrome_·_Edge_·_Firefox-1fc3a6?style=for-the-badge)](#-browser-extension)
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![100% offline](https://img.shields.io/badge/runs-100%25%20on%20your%20device-22a06b)](#-is-it-really-private)
 [![No tracking](https://img.shields.io/badge/tracking-none-22a06b)](PRIVACY.md)
-[![Tests](https://github.com/Claniel/postsafe/actions/workflows/test.yml/badge.svg)](https://github.com/Claniel/postsafe/actions/workflows/test.yml)
+[![Tests](https://github.com/Claniel/PostSafe/actions/workflows/test.yml/badge.svg)](https://github.com/Claniel/PostSafe/actions/workflows/test.yml)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-ff69b4)](CONTRIBUTING.md)
 
-[**Try it**](https://claniel.github.io/postsafe/) · [How it works](#-how-it-works) · [Privacy](#-is-it-really-private) · [Extension](#-browser-extension) · [Contribute](#-help-make-it-better)
+[**Try it**](https://claniel.github.io/PostSafe/) · [How it works](#-how-it-works) · [Privacy](#-is-it-really-private) · [Extension](#-browser-extension) · [Contribute](#-help-make-it-better)
 
 <img src="docs/images/demo.gif" alt="Demo: PostSafe checks a photo, finds the GPS location, a street sign, an address label and a phone number, then saves a safe copy" width="90%">
 
@@ -84,7 +84,7 @@ No accounts. No cookies. No analytics. No ads. Read the [privacy policy](PRIVACY
 
 ### On your phone or computer
 
-Open **<https://claniel.github.io/postsafe/>** and drop in a photo. That's all.
+Open **<https://claniel.github.io/PostSafe/>** and drop in a photo. That's all.
 
 **Install it like an app:** on Android or desktop Chrome, open the menu and choose **Install app**. On iPhone, tap **Share › Add to Home Screen**. It then works offline, like any app.
 
@@ -92,7 +92,7 @@ Open **<https://claniel.github.io/postsafe/>** and drop in a photo. That's all.
 
 Right-click any image on the web and choose **“Check this image with PostSafe”**.
 
-1. Download `postsafe-chrome-….zip` or `postsafe-firefox-….zip` from the [latest release](https://github.com/Claniel/postsafe/releases/latest)
+1. Download `postsafe-chrome-….zip` or `postsafe-firefox-….zip` from the [latest release](https://github.com/Claniel/PostSafe/releases/latest)
 2. **Chrome / Edge / Brave:** unzip it, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the unzipped folder
 3. **Firefox:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and pick `manifest.json` from the unzipped folder
 
@@ -101,7 +101,7 @@ Store listings (Chrome Web Store, Firefox Add-ons, Edge Add-ons) are coming. The
 ### Run it yourself
 
 ```bash
-git clone https://github.com/Claniel/postsafe.git
+git clone https://github.com/Claniel/PostSafe.git
 cd postsafe
 npm run serve        # open http://localhost:8080
 ```
@@ -150,13 +150,13 @@ Always take one last look before you post.
 - [ ] “Share to PostSafe” from the phone gallery (Android)
 - [ ] Warn before uploading a photo to a website (extension)
 
-Ideas? [Open an issue](https://github.com/Claniel/postsafe/issues/new/choose).
+Ideas? [Open an issue](https://github.com/Claniel/PostSafe/issues/new/choose).
 
 ## 💜 Help make it better
 
 - ⭐ **Star this repo**: it really helps other people find PostSafe
 - 🗣️ **Share it** with someone who posts photos online
-- 🔍 **Report a missed clue** with the [issue form](https://github.com/Claniel/postsafe/issues/new/choose) (use your own, non-private photos)
+- 🔍 **Report a missed clue** with the [issue form](https://github.com/Claniel/PostSafe/issues/new/choose) (use your own, non-private photos)
 - 🧩 **Write a detector** in about 30 lines: see [docs/DETECTORS.md](docs/DETECTORS.md)
 - 🛠️ **Contribute code**: see [CONTRIBUTING.md](CONTRIBUTING.md)
 
