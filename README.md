@@ -17,6 +17,7 @@ PostSafe finds hidden GPS data, street names, addresses, phone numbers, faces an
 [![No tracking](https://img.shields.io/badge/tracking-none-22a06b)](PRIVACY.md)
 [![Tests](https://github.com/Claniel/PostSafe/actions/workflows/test.yml/badge.svg)](https://github.com/Claniel/PostSafe/actions/workflows/test.yml)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-ff69b4)](CONTRIBUTING.md)
+[![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Claniel)
 
 [**Try it**](https://claniel.github.io/PostSafe/) · [Real-photo tests](#-tested-on-realistic-photos) · [How it works](#-how-it-works) · [Privacy](#-is-it-really-private) · [Extension](#-browser-extension) · [Contribute](#-help-make-it-better)
 
@@ -185,6 +186,7 @@ Ideas? [Open an issue](https://github.com/Claniel/PostSafe/issues/new/choose).
 ## 💜 Help make it better
 
 - ⭐ **Star this repo**: it really helps other people find PostSafe
+- 💖 **Sponsor it** on [GitHub Sponsors](https://github.com/sponsors/Claniel) to keep it free and growing
 - 🗣️ **Share it** with someone who posts photos online
 - 🔍 **Report a missed clue** with the [issue form](https://github.com/Claniel/PostSafe/issues/new/choose) (use your own, non-private photos)
 - 🧩 **Write a detector** in about 30 lines: see [docs/DETECTORS.md](docs/DETECTORS.md)
