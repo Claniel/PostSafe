@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "PostSafe – Photo Privacy Checker",
+  "short_name": "PostSafe",
+  "version": "0.1.0",
+  "description": "See what a photo gives away before you post it: GPS data, addresses, signs, faces. Blur them in one click. 100% offline.",
+  "homepage_url": "https://github.com/Claniel/postsafe",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Open PostSafe",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png"
+    }
+  },
+  "permissions": ["contextMenus"],
+  "optional_host_permissions": ["<all_urls>"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  }
+}

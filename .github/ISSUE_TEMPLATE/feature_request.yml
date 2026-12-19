@@ -1,0 +1,11 @@
+name: 💡 Idea
+description: Suggest a new check, a language or an improvement
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What would you like PostSafe to do, and why would it help people stay safe?
+    validations:
+      required: true

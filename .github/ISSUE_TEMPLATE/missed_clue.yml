@@ -1,0 +1,30 @@
+name: 🔍 PostSafe missed something
+description: A clue in a photo that PostSafe did not find (or flagged by mistake)
+labels: [detection]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This helps PostSafe get better for everyone.
+        ⚠️ **Only share a photo you took yourself and that shows nothing private** (no faces of other people, no real addresses). A drawn or staged example is perfect.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What was missed?
+      options:
+        - Text (sign, label, address, phone number)
+        - License plate
+        - Face
+        - QR code or barcode
+        - Hidden file data (EXIF/GPS)
+        - Something else (reflection, screen, landmark…)
+        - It flagged something harmless
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Describe what PostSafe should have found. Attach a safe example photo if you can.
+    validations:
+      required: true

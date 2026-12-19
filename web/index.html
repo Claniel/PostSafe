@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- This rule makes the browser block every connection to any other server.
+       Your photos physically cannot leave your device from this page. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>PostSafe – See what your photo gives away before you post it</title>
+  <meta name="description" content="Free, private photo checker. Finds hidden GPS data, street signs, addresses, faces and QR codes in your photo and blurs them in one click. Runs 100% on your device.">
+  <meta name="theme-color" content="#6c5cff">
+  <meta property="og:title" content="PostSafe – See what your photo gives away">
+  <meta property="og:description" content="Finds hidden GPS data, addresses, signs and faces in your photos and blurs them. 100% offline, nothing is uploaded.">
+  <meta property="og:image" content="https://claniel.github.io/postsafe/icons/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body data-state="start">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="PostSafe home">
+      <img src="icons/logo.svg" alt="" width="34" height="34">
+      <span>PostSafe</span>
+    </a>
+    <nav class="topnav" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#privacy">Privacy</a>
+      <a href="https://github.com/Claniel/postsafe" rel="noopener" target="_blank" class="gh">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>Star on GitHub</span>
+      </a>
+    </nav>
+    <div class="topbar-right">
+      <span class="chip chip-offline" id="offlineChip" hidden title="Everything PostSafe needs is saved on this device">
+        <span class="dot"></span> Works offline
+      </span>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch light or dark mode" title="Light / dark">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.4 5.4 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8C12.92 3.04 12.46 3 12 3z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- START -->
+    <section class="view view-start" aria-labelledby="heroTitle">
+      <div class="hero">
+        <p class="eyebrow"><span class="pulse"></span> Free · Open source · No sign-up</p>
+        <h1 id="heroTitle">See what your photo <span class="grad">gives&nbsp;away</span> before you post&nbsp;it.</h1>
+        <p class="lede">PostSafe finds hidden GPS data, street names, addresses, license plates, faces and QR codes in your photo, then blurs them in one tap. <strong>Your photo never leaves your device.</strong></p>
+      </div>
+
+      <div class="drop card" id="dropZone" tabindex="0" role="button" aria-describedby="dropHelp">
+        <div class="drop-inner">
+          <div class="drop-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="48" height="48"><rect x="5" y="9" width="38" height="30" rx="7" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="17" cy="20" r="4" fill="currentColor"/><path d="M8 35l10-10 7 7 6-5 9 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>
+          </div>
+          <p class="drop-title">Drop a photo here</p>
+          <p class="drop-sub" id="dropHelp">JPG, PNG or WebP · or paste with Ctrl+V</p>
+          <div class="drop-actions">
+            <button class="btn btn-primary" id="pickBtn" type="button">Choose a photo</button>
+            <button class="btn btn-ghost" id="sampleBtn" type="button">Try a sample photo</button>
+          </div>
+          <input id="fileInput" type="file" accept="image/*" hidden>
+        </div>
+      </div>
+
+      <ul class="trust" aria-label="Why you can trust PostSafe">
+        <li><span class="ti">🔒</span><div><b>Nothing is uploaded</b><small>All checks run inside your browser.</small></div></li>
+        <li><span class="ti">✈️</span><div><b>Works in airplane mode</b><small>Load once, then use it offline.</small></div></li>
+        <li><span class="ti">👀</span><div><b>Open source</b><small>Anyone can read every line of code.</small></div></li>
+        <li><span class="ti">🚫</span><div><b>No accounts, no tracking</b><small>No cookies, no analytics, no ads.</small></div></li>
+      </ul>
+
+      <section class="how" id="how" aria-labelledby="howTitle">
+        <h2 id="howTitle">How it works</h2>
+        <ol class="steps">
+          <li class="card"><span class="num">1</span><h3>Add a photo</h3><p>Pick any photo you want to share. It stays on your phone or computer.</p></li>
+          <li class="card"><span class="num">2</span><h3>See what it reveals</h3><p>Small AI models running on your device read hidden data, signs, numbers and faces.</p></li>
+          <li class="card"><span class="num">3</span><h3>Save a safe copy</h3><p>Blur what you want with one tap. The saved copy has every bit of hidden data removed.</p></li>
+        </ol>
+      </section>
+
+      <section class="finds" aria-labelledby="findsTitle">
+        <h2 id="findsTitle">What PostSafe looks for</h2>
+        <div class="find-grid">
+          <div class="card mini"><span>📍</span><b>Hidden GPS location</b><p>Most phones save the exact spot inside the photo file.</p></div>
+          <div class="card mini"><span>🪧</span><b>Street signs & addresses</b><p>Street names, postcodes and labels on parcels or letters.</p></div>
+          <div class="card mini"><span>🏠</span><b>House numbers & plates</b><p>Door numbers and car license plates.</p></div>
+          <div class="card mini"><span>🙂</span><b>Faces</b><p>Blur people who didn't agree to be posted.</p></div>
+          <div class="card mini"><span>🔳</span><b>QR codes & barcodes</b><p>They can hold links, Wi‑Fi passwords or tracking numbers.</p></div>
+          <div class="card mini"><span>📱</span><b>Device, time & names</b><p>Phone model, serial number, date and owner name.</p></div>
+        </div>
+      </section>
+
+      <section class="privacy card" id="privacy" aria-labelledby="privTitle">
+        <h2 id="privTitle">How do I know nothing is uploaded?</h2>
+        <p>You don't have to take our word for it:</p>
+        <ul>
+          <li><b>Try airplane mode.</b> After the page has loaded once, turn off Wi‑Fi and mobile data. PostSafe keeps working.</li>
+          <li><b>The page is locked.</b> A browser security rule (Content‑Security‑Policy) blocks this page from talking to any other server.</li>
+          <li><b>The code is public.</b> Everything is on GitHub under the MIT license. There is no server code, because there is no server.</li>
+        </ul>
+        <p class="small">Read the full <a href="https://github.com/Claniel/postsafe/blob/main/PRIVACY.md" target="_blank" rel="noopener">privacy policy</a>.</p>
+      </section>
+    </section>
+
+    <!-- WORKING -->
+    <section class="view view-working" aria-live="polite" aria-labelledby="workTitle">
+      <div class="work card">
+        <div class="work-photo">
+          <canvas id="workCanvas" aria-hidden="true"></canvas>
+          <div class="scanline" aria-hidden="true"></div>
+        </div>
+        <div class="work-info">
+          <h2 id="workTitle">Checking your photo…</h2>
+          <p class="muted">Everything happens on this device.</p>
+          <ol class="progress" id="progressList"></ol>
+          <p class="muted small" id="firstTimeNote" hidden>First time only: getting the AI models ready (about 8&nbsp;MB). After this, PostSafe works offline.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section class="view view-results" aria-labelledby="resTitle">
+      <h2 id="resTitle" class="sr-only">Results</h2>
+      <div class="results">
+        <div class="viewer card">
+          <div class="toolbar" role="toolbar" aria-label="Photo tools">
+            <div class="seg" role="radiogroup" aria-label="How to hide things">
+              <button type="button" role="radio" aria-checked="true" data-style="blur">Blur</button>
+              <button type="button" role="radio" aria-checked="false" data-style="pixelate">Pixelate</button>
+              <button type="button" role="radio" aria-checked="false" data-style="box">Black box</button>
+            </div>
+            <button class="btn btn-small btn-soft" type="button" id="drawBtn" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zm17.7-10.2a1 1 0 0 0 0-1.42l-2.33-2.33a1 1 0 0 0-1.42 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+              Hide an area
+            </button>
+            <button class="btn btn-small btn-soft" type="button" id="boxesBtn" aria-pressed="true">Show boxes</button>
+          </div>
+          <div class="stage" id="stage">
+            <canvas id="previewCanvas"></canvas>
+            <div class="overlay" id="overlay"></div>
+          </div>
+          <p class="hint">Tap a box to hide or show it. Use <b>Hide an area</b> to cover anything we missed.</p>
+        </div>
+
+        <aside class="report">
+          <div class="card risk" id="riskCard">
+            <div class="ring" id="riskRing"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15.9"/><circle class="fg" id="riskArc" cx="18" cy="18" r="15.9"/></svg><span id="riskScore">0</span></div>
+            <div>
+              <p class="risk-label" id="riskLabel">Looks safe</p>
+              <p class="risk-sum" id="riskSummary"></p>
+            </div>
+          </div>
+
+          <div class="card map-card" id="mapCard" hidden>
+            <div class="map" id="mapBox" aria-hidden="true"></div>
+            <div class="map-text">
+              <p class="map-title">📍 <span id="placeText">Location found</span></p>
+              <p class="muted small mono" id="coordText"></p>
+            </div>
+          </div>
+
+          <div class="card findings">
+            <h3>What we found</h3>
+            <div id="findingList"></div>
+            <p class="muted small" id="emptyNote" hidden>Nothing obvious. Still, have a look at reflections, windows and screens. Those are hard for any tool to catch.</p>
+          </div>
+
+          <div class="card note">
+            <p><b>🧹 Always removed:</b> when you save, PostSafe makes a fresh copy of the picture. All hidden data (EXIF, GPS, XMP, IPTC) is left out.</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="actionbar">
+        <button class="btn btn-ghost" type="button" id="againBtn">Check another photo</button>
+        <button class="btn btn-primary btn-big" type="button" id="saveBtn">Make it safe</button>
+      </div>
+    </section>
+
+    <!-- SAVED -->
+    <section class="view view-saved" aria-labelledby="savedTitle">
+      <div class="saved card">
+        <div class="compare" id="compare">
+          <canvas id="afterCanvas"></canvas>
+          <div class="before-wrap" id="beforeWrap"><canvas id="beforeCanvas"></canvas></div>
+          <div class="divider" id="divider" aria-hidden="true"><span>⇆</span></div>
+          <span class="tag tag-before">Before</span><span class="tag tag-after">After</span>
+          <input type="range" min="0" max="100" value="50" id="compareRange" aria-label="Compare before and after">
+        </div>
+        <div class="saved-info">
+          <h2 id="savedTitle">Your safe copy is ready ✨</h2>
+          <ul class="checks" id="savedChecks"></ul>
+          <div class="saved-actions">
+            <a class="btn btn-primary btn-big" id="downloadBtn" download>Download safe photo</a>
+            <button class="btn btn-soft" type="button" id="shareBtn" hidden>Share…</button>
+            <button class="btn btn-ghost" type="button" id="backBtn">Back to edit</button>
+            <button class="btn btn-ghost" type="button" id="newBtn">Check another photo</button>
+          </div>
+          <p class="muted small">No tool can catch everything. Take one last look before you post.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>PostSafe is free and open source (MIT). Made for everyone who wants to share photos without sharing their life.</p>
+    <p class="links">
+      <a href="https://github.com/Claniel/postsafe" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://github.com/Claniel/postsafe/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy</a> ·
+      <a href="https://github.com/Claniel/postsafe/blob/main/TERMS.md" target="_blank" rel="noopener">Terms</a> ·
+      <a href="licenses/" target="_blank" rel="noopener">Open-source licenses</a>
+    </p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="dropveil" id="dropVeil" hidden><div>Drop to check your photo</div></div>
+</body>
+</html>

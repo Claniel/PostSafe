@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <title>Open-source licenses – PostSafe</title>
+  <link rel="stylesheet" href="../css/app.css">
+  <style>main{max-width:860px} td,th{text-align:left;padding:10px;border-bottom:1px solid var(--border);vertical-align:top} table{border-collapse:collapse;width:100%} .card{padding:20px;overflow-x:auto}</style>
+</head>
+<body data-state="start">
+  <main>
+    <h1 style="font-size:2rem">Open-source licenses</h1>
+    <p class="muted">PostSafe is free software under the MIT license. It is built on these open-source projects and open data. Thank you to everyone who made them.</p>
+    <div class="card">
+      <table>
+        <thead><tr><th>Component</th><th>Used for</th><th>License</th></tr></thead>
+        <tbody>
+          <tr><td>PostSafe</td><td>This app</td><td>MIT – see LICENSE in the repository</td></tr>
+          <tr><td>Tesseract.js</td><td>Reading text in photos</td><td><a href="tesseract.js-LICENSE.txt">Apache License 2.0</a></td></tr>
+          <tr><td>Tesseract.js Core (Tesseract OCR, Leptonica)</td><td>OCR engine compiled to WebAssembly</td><td><a href="tesseract.js-core-LICENSE.txt">Apache License 2.0</a></td></tr>
+          <tr><td>Tesseract “eng” LSTM model (tessdata_best, integer version)</td><td>English text recognition model</td><td>Apache License 2.0</td></tr>
+          <tr><td>Human by Vladimir Mandic (includes TensorFlow.js)</td><td>Running the face model</td><td><a href="human-LICENSE.txt">MIT</a> (TensorFlow.js: Apache License 2.0)</td></tr>
+          <tr><td>MediaPipe BlazeFace model (Google)</td><td>Finding faces</td><td>Apache License 2.0</td></tr>
+          <tr><td>exifr by Mike Kovařík</td><td>Reading hidden photo data</td><td><a href="exifr-LICENSE.txt">MIT</a></td></tr>
+          <tr><td>world-atlas by Mike Bostock (Natural Earth data)</td><td>Offline map</td><td><a href="world-atlas-LICENSE.txt">ISC</a>; Natural Earth data is public domain</td></tr>
+          <tr><td>all-the-cities by Zeke Sikelianos</td><td>Turning GPS into a town name, offline</td><td><a href="all-the-cities-LICENSE.txt">MIT</a></td></tr>
+          <tr><td>GeoNames gazetteer (places and regions)</td><td>Town and region names</td><td><a href="geonames-CC-BY-4.0.txt">CC BY 4.0</a> – data © GeoNames (geonames.org), changed: filtered to places with 5,000+ people</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted small">Full notices are in THIRD_PARTY_NOTICES.md in the repository.</p>
+    <p><a href="../">← Back to PostSafe</a></p>
+  </main>
+</body>
+</html>
