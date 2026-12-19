@@ -24,6 +24,8 @@ async def main():
         kw = dict(headless=True, args=["--no-sandbox", f"--disable-extensions-except={EXT}", f"--load-extension={EXT}"])
         if CHROME:
             kw["executable_path"] = CHROME
+        else:
+            kw["channel"] = "chromium"  # Playwright's headless shell cannot load extensions
         ctx = await p.chromium.launch_persistent_context(tempfile.mkdtemp(), **kw)
         sw = ctx.service_workers[0] if ctx.service_workers else await ctx.wait_for_event("serviceworker", timeout=15000)
         ext_id = sw.url.split("/")[2]

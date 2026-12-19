@@ -29,15 +29,15 @@ jobs:
           pip install playwright pillow numpy scikit-image
           python -m playwright install --with-deps chromium
 
-      - name: Browser tests (website)
+      - name: Start local web server
         run: |
-          node scripts/serve.mjs &
+          nohup node scripts/serve.mjs > /tmp/serve.log 2>&1 &
           sleep 1
-          python3 tests/e2e/test_app.py
+
+      - name: Browser tests (website)
+        run: python3 tests/e2e/test_app.py
 
       - name: Browser tests (extension)
         run: |
           node scripts/build-extension.mjs
-          node scripts/serve.mjs &
-          sleep 1
           python3 tests/e2e/test_extension.py
