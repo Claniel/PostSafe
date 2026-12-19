@@ -192,6 +192,10 @@ Ideas? [Open an issue](https://github.com/Claniel/PostSafe/issues/new/choose).
 
 Everything PostSafe does is built from small, separate **detectors**. Build your own, use PostSafe's building blocks in your own project, or fork it for your community. That's what the MIT license is for.
 
+## 🔗 Related projects
+
+- [StealthPixAI](https://github.com/Claniel/StealthPixAI): encrypt a message and hide it inside a PNG image. Runs in your browser, nothing is uploaded.
+
 ## 🙏 Built with
 
 [Tesseract.js](https://github.com/naptha/tesseract.js) · [Human](https://github.com/vladmandic/human) · [TensorFlow.js](https://github.com/tensorflow/tfjs) · [MediaPipe BlazeFace](https://github.com/google-ai-edge/mediapipe) · [exifr](https://github.com/MikeKovarik/exifr) · [world-atlas](https://github.com/topojson/world-atlas) / [Natural Earth](https://www.naturalearthdata.com) · [all-the-cities](https://github.com/zeke/all-the-cities) / [GeoNames](https://www.geonames.org) (CC BY 4.0)
