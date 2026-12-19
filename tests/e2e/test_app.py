@@ -143,6 +143,32 @@ async def test_faces(browser):
     await ctx.close()
 
 
+REAL_WORLD = ROOT / "tests" / "fixtures" / "real-world"
+
+
+async def test_real_world_photos(browser):
+    """Photo-realistic pictures (AI-generated, every name and number is made up)."""
+    expected = {
+        "doorstep.jpg": ("High risk", ["Exact GPS location", "California", "JUNIPER LANE", "Phone number", "Name on a label", "ALEX RIVERA"]),
+        "street.jpg": ("High risk", ["Exact GPS location", "Boston", "street names or addresses", "HAWTHORNE ST", "1428"]),
+        "cafe.jpg": ("High risk", ["1 face", "Phone number", "555-0199"]),
+        "park.jpg": ("Low risk", ["5 faces"]),  # two people in front, three small ones far behind
+    }
+    for name, (risk, texts) in expected.items():
+        ctx, page = await new_page(browser)
+        await page.goto(URL)
+        await page.set_input_files("#fileInput", str(REAL_WORLD / name))
+        await page.wait_for_selector('body[data-state="results"]', timeout=180000)
+        found = await page.inner_text("#findingList")
+        for text in texts:
+            check(text in found, f"{name}: missing finding {text!r} in {found!r}")
+        check(await page.inner_text("#riskLabel") == risk, f"{name}: risk should be {risk}")
+        check("SHIP TO" not in found, f"{name}: a label heading is not a finding")
+        check(page.external == [], f"{name}: made external requests: {page.external}")
+        check(page.errors == [], f"{name}: page errors: {page.errors}")
+        await ctx.close()
+
+
 async def test_custom_detector(browser):
     """The plugin API from docs/DETECTORS.md works."""
     ctx, page = await new_page(browser)

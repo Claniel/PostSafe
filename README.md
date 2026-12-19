@@ -18,7 +18,7 @@ PostSafe finds hidden GPS data, street names, addresses, phone numbers, faces an
 [![Tests](https://github.com/Claniel/PostSafe/actions/workflows/test.yml/badge.svg)](https://github.com/Claniel/PostSafe/actions/workflows/test.yml)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-ff69b4)](CONTRIBUTING.md)
 
-[**Try it**](https://claniel.github.io/PostSafe/) · [How it works](#-how-it-works) · [Privacy](#-is-it-really-private) · [Extension](#-browser-extension) · [Contribute](#-help-make-it-better)
+[**Try it**](https://claniel.github.io/PostSafe/) · [Real-photo tests](#-tested-on-realistic-photos) · [How it works](#-how-it-works) · [Privacy](#-is-it-really-private) · [Extension](#-browser-extension) · [Contribute](#-help-make-it-better)
 
 <img src="docs/images/demo.gif" alt="Demo: PostSafe checks a photo, finds the GPS location, a street sign, an address label and a phone number, then saves a safe copy" width="90%">
 
@@ -80,6 +80,36 @@ No accounts. No cookies. No analytics. No ads. Read the [privacy policy](PRIVACY
 </tr>
 </table>
 
+## 🧪 Tested on realistic photos
+
+Real-looking photos, real results. These four pictures were made with an AI image generator so that **no real person, home or address** is shown: every name, address and phone number in them is made up (555 numbers are reserved for fiction). The GPS tags point at public parks. They live in [`tests/fixtures/real-world`](tests/fixtures/real-world), and the [browser tests](tests/e2e/test_app.py) check these exact results on every change.
+
+<table>
+<tr><th width="34%">Before</th><th width="34%">After “Make it safe”</th><th>What PostSafe found</th></tr>
+<tr>
+<td><img src="docs/images/real/doorstep-before.jpg" alt="A parcel on a doorstep with a shipping label showing a name, street address and phone number"></td>
+<td><img src="docs/images/real/doorstep-after.jpg" alt="The same parcel with the name, address and phone number blurred"></td>
+<td>📍 Hidden <b>GPS location</b> (California)<br>🪧 <code>27 JUNIPER LANE</code>, <code>OAKRIDGE FALLS 00427</code><br>☎️ <code>TEL (555) 555-0123</code><br>📦 Name under “SHIP TO:”: <code>ALEX RIVERA</code><br>📱 Phone model and time</td>
+</tr>
+<tr>
+<td><img src="docs/images/real/street-before.jpg" alt="A street corner with green street name signs and a mailbox with a house number"></td>
+<td><img src="docs/images/real/street-after.jpg" alt="The same street corner with both street signs and the house number blurred"></td>
+<td>📍 Hidden <b>GPS location</b> (Boston)<br>🪧 <code>JUNIPER LN</code>, <code>HAWTHORNE ST</code><br>🏠 House number <code>1428</code><br>📱 Phone model and time</td>
+</tr>
+<tr>
+<td><img src="docs/images/real/cafe-before.jpg" alt="A woman smiling in a cafe, with the cafe name and phone number on the window"></td>
+<td><img src="docs/images/real/cafe-after.jpg" alt="The same photo with her face and the phone number blurred"></td>
+<td>🙂 <b>1 face</b><br>☎️ <code>(555) 555-0199</code><br>🪧 The cafe sign (you choose: hide it or keep it)<br>📱 Phone model and time</td>
+</tr>
+<tr>
+<td><img src="docs/images/real/park-before.jpg" alt="Two friends on a picnic blanket in a park, three people walking far behind them"></td>
+<td><img src="docs/images/real/park-after.jpg" alt="The same photo with all five faces blurred"></td>
+<td>🙂 <b>5 faces</b>, including the three small ones far in the background</td>
+</tr>
+</table>
+
+Each photo takes about 5–7 seconds, with **zero network requests**. It is not perfect: the cafe’s `@bluebeancafe` on the glass and the brass `27` next to the door were not read. That is why **Hide an area** exists, and why the limitations below are worth a read.
+
 ## 🚀 Use it
 
 ### On your phone or computer
@@ -102,7 +132,7 @@ Store listings (Chrome Web Store, Firefox Add-ons, Edge Add-ons) are coming. The
 
 ```bash
 git clone https://github.com/Claniel/PostSafe.git
-cd postsafe
+cd PostSafe
 npm run serve        # open http://localhost:8080
 ```
 

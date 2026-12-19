@@ -28,7 +28,7 @@ You need [Node.js](https://nodejs.org) 20 or newer.
 
 ```bash
 git clone https://github.com/Claniel/PostSafe.git
-cd postsafe
+cd PostSafe
 npm run serve            # open http://localhost:8080
 ```
 
