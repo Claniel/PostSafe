@@ -57,3 +57,19 @@ test('word filter drops noise', () => {
   assert.equal(isUsefulWord({ text: '|=', confidence: 95 }), false);
   assert.equal(isUsefulWord({ text: 'MAPLE', confidence: 30 }), false);
 });
+
+test('the line under a "SHIP TO:" heading is a name', async () => {
+  const { classifyLines } = await import('../../web/js/core/textClassify.js');
+  const box = (y) => ({ x: 380, y, w: 300, h: 40 });
+  const lines = [
+    { text: 'SHIP TO:', box: box(600) },
+    { text: 'ALEX RIVERA', box: box(665) },
+    { text: '27 JUNIPER LANE', box: box(727) },
+  ];
+  const [heading, name, street] = classifyLines(lines);
+  assert.equal(heading, null);
+  assert.equal(name.kind, 'name');
+  assert.equal(street.kind, 'address');
+  // Without a heading above it, the same text is just a sign.
+  assert.equal(classifyLines([{ text: 'ALEX RIVERA', box: box(665) }])[0].kind, 'text');
+});

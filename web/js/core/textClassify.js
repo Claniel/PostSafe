@@ -26,6 +26,9 @@ const US_ZIP_RE = /\b[A-Z]{2}\s+\d{5}(-\d{4})?\b/;
 const LOCAL_PHONE_RE = /(^|[^\d])\(?\d{3}\)?[\s.-]\d{3,4}([\s.-]\d{2,4})?($|[^\d])/;
 const POSTAL_CITY_RE = /(\b\d{4,6}\s+\p{Lu}[\p{L}'-]{2,})|(\p{Lu}[\p{L}'-]{2,},?\s+\d{4,6}\b)/u;
 const NAME_LABEL_RE = /^\s*(to|from|attn|attention|name|ship to|deliver to|recipient|sender)\s*[:.]\s*\S+/i;
+// A label heading on its own line, with the name on the next line: "SHIP TO:" / "ALEX RIVERA".
+const LABEL_HEADING_RE = /^\s*(ship to|deliver to|to|from|attn|attention|recipient|sender)\s*[:.]?\s*$/i;
+const NAME = { kind: 'name', severity: 'medium', title: 'Name on a label or letter', why: 'Names on parcels and letters tell people who lives there.' };
 const HOUSE_NUMBER_RE = /^\s*(no\.?\s*|#\s*|nr\.?\s*)?\d{1,5}\s?[a-z]?\s*$/i;
 
 function digitCount(s) {
@@ -59,9 +62,7 @@ export function classifyText(text) {
   if (STREET_RE.test(t) || STREET_SUFFIX_RE.test(t) || UK_POSTCODE_RE.test(t) || US_ZIP_RE.test(t) || POSTAL_CITY_RE.test(t)) {
     return { kind: 'address', severity: 'high', title: 'Street name or address', why: 'A street name or postal code narrows the location down to a few houses.' };
   }
-  if (NAME_LABEL_RE.test(t)) {
-    return { kind: 'name', severity: 'medium', title: 'Name on a label or letter', why: 'Names on parcels and letters tell people who lives there.' };
-  }
+  if (NAME_LABEL_RE.test(t)) return NAME;
   if (URL_RE.test(t) || HANDLE_RE.test(t)) {
     return { kind: 'contact', severity: 'medium', title: 'Website or username', why: 'Links and usernames can lead straight to a person or a business nearby.' };
   }
@@ -88,4 +89,34 @@ export function isUsefulWord(word) {
   if (!/[\p{L}0-9]/u.test(t)) return false;
   if (t.length === 1 && !/\d/.test(t)) return false;
   return word.confidence >= 60;
+}
+
+/**
+ * Classifies every line found in one photo, using the layout as well as the words:
+ * the line right under a heading such as "SHIP TO:" is treated as a name.
+ * @param {{text: string, box: {x: number, y: number, w: number, h: number}}[]} lines
+ * @returns {(ReturnType<typeof classifyText>)[]} one result (or null) per line
+ */
+export function classifyLines(lines) {
+  const results = lines.map((line) => classifyText(line.text));
+  lines.forEach((heading, i) => {
+    if (!LABEL_HEADING_RE.test(heading.text || '')) return;
+    const h = heading.box.h;
+    let below = -1;
+    let bestGap = Infinity;
+    lines.forEach((line, j) => {
+      if (j === i) return;
+      const gap = line.box.y - (heading.box.y + h);
+      const shared = Math.min(line.box.x + line.box.w, heading.box.x + heading.box.w) - Math.max(line.box.x, heading.box.x);
+      if (shared > 0 && gap >= -0.3 * h && gap <= 1.5 * h && gap < bestGap) {
+        below = j;
+        bestGap = gap;
+      }
+    });
+    if (below >= 0 && (!results[below] || results[below].kind === 'text')) {
+      results[below] = NAME;
+      results[i] = null; // the heading itself ("SHIP TO:") gives nothing away
+    }
+  });
+  return results;
 }

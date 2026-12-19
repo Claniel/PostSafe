@@ -64,6 +64,9 @@ export function mergeBoxes(boxes, threshold = 0.5) {
   return kept;
 }
 
+const TILE_BIG = 0.3; // share of the tile width
+const TILE_SURE = 0.75;
+
 /** Splits the image into overlapping tiles so that small faces in the background are found too. */
 function tiles(w, h) {
   const out = [{ x: 0, y: 0, w, h }];
@@ -89,10 +92,15 @@ export async function findFaces(canvas, scale) {
   for (const t of tiles(canvas.width, canvas.height)) {
     const part = t.x === 0 && t.y === 0 && t.w === canvas.width && t.h === canvas.height ? canvas : crop(canvas, t.x, t.y, t.w, t.h);
     const res = await human.detect(part);
+    const whole = part === canvas;
     for (const f of res.face || []) {
       const [bx, by, bw, bh] = f.box;
       if (bw < 8 || bh < 8) continue;
-      found.push({ x: (t.x + bx) / scale, y: (t.y + by) / scale, w: bw / scale, h: bh / scale, score: f.boxScore ?? f.score ?? 0 });
+      const score = f.boxScore ?? f.score ?? 0;
+      // Tiles are there to find small faces. A big, unsure box in a tile is usually a sweater,
+      // flowers or a pattern: a real face that big is found in the whole-photo pass too.
+      if (!whole && bw > TILE_BIG * t.w && score < TILE_SURE) continue;
+      found.push({ x: (t.x + bx) / scale, y: (t.y + by) / scale, w: bw / scale, h: bh / scale, score });
     }
   }
   return mergeBoxes(found, 0.4);

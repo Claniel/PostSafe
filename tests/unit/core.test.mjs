@@ -76,3 +76,29 @@ test('offline file list is up to date (run: node scripts/precache.mjs)', () => {
   const saved = JSON.parse(readFileSync(web('precache.json'), 'utf8'));
   assert.equal(saved.version, buildPrecache().version);
 });
+
+test('OCR pieces of one sign are joined, other rows are not', async () => {
+  const { joinSplitLines } = await import('../../web/js/core/ocr.js');
+  const line = (text, x, y, w, h = 95) => ({ text, confidence: 90, box: { x, y, w, h } });
+  const joined = joinSplitLines([
+    line('PER LN', 928, 152, 220),
+    line('JUNI', 740, 130, 177),
+    line('HAWT', 708, 322, 160, 90),
+    line('HORNE', 874, 301, 211, 98),
+    line('ST', 1121, 289, 77, 89),
+    line('1428', 389, 777, 105, 52),
+  ]).map((l) => l.text).sort();
+  assert.deepEqual(joined, ['1428', 'HAWT HORNE ST', 'JUNI PER LN']);
+});
+
+test('merging passes keeps different-sized text that overlaps', () => {
+  const sign = { text: 'BLUE BEAN', confidence: 93, box: { x: 976, y: 98, w: 282, h: 100 } };
+  const phone = { text: '(555) 555-0199', confidence: 83, box: { x: 953, y: 122, w: 546, h: 193 } };
+  const again = { text: 'HAWTHORNE ST', confidence: 92, box: { x: 708, y: 288, w: 490, h: 124 } };
+  const pieces = [
+    { text: 'HAWT', confidence: 89, box: { x: 708, y: 322, w: 160, h: 90 } },
+    { text: 'HORNE', confidence: 96, box: { x: 874, y: 301, w: 211, h: 98 } },
+  ];
+  const texts = mergeLines([phone, sign, ...pieces, again]).map((l) => l.text).sort();
+  assert.deepEqual(texts, ['(555) 555-0199', 'BLUE BEAN', 'HAWTHORNE ST']);
+});
