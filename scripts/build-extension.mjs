@@ -3,9 +3,9 @@
 // Output: dist/chrome/ and dist/firefox/ (load these folders in your browser),
 // plus dist/postsafe-chrome-<version>.zip and dist/postsafe-firefox-<version>.zip for the stores.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { zipDirectory } from './zip.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -40,6 +40,6 @@ for (const [name, manifest] of Object.entries(targets)) {
   cpSync(join(root, 'LICENSE'), join(out, 'LICENSE.txt'));
   writeFileSync(join(out, 'manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
   const zip = join(dist, `postsafe-${name}-${version}.zip`);
-  execFileSync('zip', ['-qr', '-X', zip, '.'], { cwd: out });
+  zipDirectory(out, zip);
   console.log(`built dist/${name}/ and ${zip.replace(`${root}/`, '')}`);
 }
